@@ -1,0 +1,54 @@
+class Product:
+
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+        self.sales_history = []
+
+    def sell(self, quantity):
+        if quantity <= self.stock:
+            self.stock = self.stock - quantity
+            self.sales_history.append(quantity)
+            print("Sale completed successfully.")
+        else:
+            print("Not enough stock!")
+
+    def total_sold(self):
+        return sum(self.sales_history)
+
+    def __str__(self):
+        return "Name: " + self.name + \
+               "\nPrice: " + str(self.price) + \
+               "\nStock: " + str(self.stock) + \
+               "\nTotal Sold: " + str(self.total_sold())
+
+    def __add__(self, other):
+        return self.stock + other.stock
+
+# Create two products
+
+product1 = Product("Bag", 500, 20)
+product2 = Product("Shoes", 800, 15)
+
+# Sell products
+
+product1.sell(2)
+product1.sell(3)
+product1.sell(1)
+
+product2.sell(2)
+product2.sell(4)
+product2.sell(1)
+
+# Print product information
+
+print(product1)
+print()
+print(product2)
+
+# Add product stocks
+
+total_stock = product1 + product2
+
+print("\nTotal Stock:", total_stock)
